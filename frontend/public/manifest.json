@@ -1,0 +1,15 @@
+{
+  "name": "TabVault — AI Bookmarks",
+  "short_name": "TabVault",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0d12",
+  "theme_color": "#6366f1",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

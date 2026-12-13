@@ -1,0 +1,25 @@
+name: bookmarks
+
+services:
+  app:
+    image: ghcr.io/mipf0/bookmarks:latest
+    container_name: bookmarks_app
+    restart: unless-stopped
+    user: "1000:1000"
+    ports:
+      - "${APP_BIND:-100.97.174.48}:${APP_HOST_PORT:-8033}:8033"
+    env_file:
+      - .env
+    environment:
+      - DATA_DIR=/data
+      - PUID=1000
+      - PGID=1000
+    volumes:
+      - /mnt/synology/docker-data/apps/bookmarks/data:/data:rw
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

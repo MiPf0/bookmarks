@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>TabVault</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <div class="logo">TV</div>
+        <div>
+          <div class="brand-name">TabVault</div>
+          <div class="brand-sub" id="connection-status">Connecting…</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="open-app-btn" class="icon-btn" title="Open TabVault Web App">↗</button>
+        <button id="settings-btn" class="icon-btn" title="Settings">⚙</button>
+      </div>
+    </header>
+
+    <main id="main-view">
+      <!-- Current Tab Quick Card -->
+      <section class="card current-card">
+        <div class="section-label">CURRENT TAB</div>
+        <div class="current-tab-info">
+          <img id="current-favicon" class="favicon" alt="" />
+          <div class="tab-meta">
+            <div id="current-title" class="tab-title">Loading…</div>
+            <div id="current-url" class="tab-url"></div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <select id="category-select" class="input select">
+            <option value="">✨ Let AI categorize</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <input
+            id="note-input"
+            type="text"
+            class="input"
+            placeholder="Optional note (why am I saving this?)…"
+          />
+        </div>
+
+        <div class="btn-row">
+          <button id="save-close-btn" class="btn btn-primary">Save &amp; Close Tab</button>
+          <button id="save-keep-btn" class="btn btn-secondary">Keep Open</button>
+        </div>
+      </section>
+
+      <!-- Bulk Stash Open Tabs -->
+      <section class="card">
+        <div class="stash-header">
+          <div class="section-label">OPEN TABS IN WINDOW (<span id="tab-count">0</span>)</div>
+          <div class="mini-links">
+            <button id="select-unpinned-btn" class="link-btn">Unpinned</button>
+            <button id="select-all-btn" class="link-btn">All</button>
+            <button id="select-none-btn" class="link-btn">None</button>
+          </div>
+        </div>
+
+        <div id="tabs-list" class="tabs-list"></div>
+
+        <div class="form-row">
+          <input
+            id="session-name-input"
+            type="text"
+            class="input"
+            placeholder="Optional session name (e.g. Afternoon research)…"
+          />
+        </div>
+
+        <label class="checkbox-row">
+          <input id="close-after-stash" type="checkbox" checked />
+          <span>Close stashed tabs after saving</span>
+        </label>
+
+        <button id="stash-selected-btn" class="btn btn-indigo-outline">
+          Stash Selected Tabs (<span id="selected-count">0</span>)
+        </button>
+      </section>
+
+      <div id="status-banner" class="banner hidden"></div>
+    </main>
+
+    <!-- Settings Panel -->
+    <main id="settings-view" class="hidden">
+      <section class="card">
+        <div class="section-label">SERVER CONNECTION</div>
+        <p class="hint">
+          Point this to your homeserver TabVault URL over Tailscale.
+        </p>
+        <div class="form-row">
+          <input
+            id="server-url-input"
+            type="url"
+            class="input mono"
+            placeholder="http://100.97.174.48:8033"
+          />
+        </div>
+        <div class="btn-row">
+          <button id="save-settings-btn" class="btn btn-primary">Save &amp; Test</button>
+          <button id="back-btn" class="btn btn-secondary">Back</button>
+        </div>
+        <div id="settings-status" class="banner hidden"></div>
+      </section>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
